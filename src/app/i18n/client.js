@@ -1,45 +1,26 @@
 "use client";
 
-import { useEffect } from "react";
 import i18next from "i18next";
 import {
   initReactI18next,
   useTranslation as useTranslationOrg,
 } from "react-i18next";
-import resourcesToBackend from "i18next-resources-to-backend";
-import LanguageDetector from "i18next-browser-languagedetector";
 import { getOptions } from "./settings";
+import en from "./locales/en/translation.json";
+import fr from "./locales/fr/translation.json";
 
-//
-i18next
-  .use(initReactI18next)
-  .use(LanguageDetector)
-  .use(
-    resourcesToBackend((language, namespace) =>
-      import(`./locales/${language}/${namespace}.json`)
-    )
-  )
-  .init({
+// Traductions embarquées dans le bundle : elles sont disponibles dès le premier
+// rendu, côté serveur comme côté navigateur, ce qui évite les écarts d'hydratation.
+if (!i18next.isInitialized) {
+  i18next.use(initReactI18next).init({
     ...getOptions(),
-    lng: undefined, // let detect the language on client side
-    detection: {
-      order: ["path", "htmlTag", "cookie", "navigator"],
-    },
+    resources: { en: { translation: en }, fr: { translation: fr } },
+    initAsync: false,
   });
+}
 
-const runsOnServerSide = typeof window === "undefined";
-
-export function useTranslation(lng, ns, options) {
-  const ret = useTranslationOrg(ns, options);
-  const { i18n } = ret;
-  if (runsOnServerSide && i18n.resolvedLanguage !== lng) {
-    i18n.changeLanguage(lng);
-  } else {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    useEffect(() => {
-      if (i18n.resolvedLanguage === lng) return;
-      i18n.changeLanguage(lng);
-    }, [lng, i18n]);
-  }
-  return ret;
+// La langue vient toujours de l'URL (/fr ou /en) : on fixe `t` sur cette langue
+// au lieu de modifier la langue globale, partagée entre les requêtes côté serveur.
+export function useTranslation(lng, ns, options = {}) {
+  return useTranslationOrg(ns, { ...options, lng });
 }

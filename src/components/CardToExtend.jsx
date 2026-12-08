@@ -58,7 +58,7 @@ const CardToExtend = ({
             >
               <motion.img
                 className="e-survey-logo"
-                src={`images/logo-esurvey-v2.png`}
+                src="/images/logo-esurvey-v2.png"
                 alt=""
               />
             </motion.div>

@@ -19,7 +19,6 @@
     "tag": "Project",
     "intro1": "Throughout my career, I've worked on a variety of projects, some public and some private.",
     "intro2": "Here's a selection of 3 public projects I've been developing lately",
-
     "presentation": "Introduction",
     "tech": "Technology",
     "techno_utilise": "Tech stack",
@@ -44,6 +43,7 @@
     "message": "Your message",
     "text": "I have a new project, can we discuss about it ? ",
     "envoyer": "Send",
-    "envoye": "Sent!"
+    "envoye": "Sent!",
+    "erreur": "Sending failed, please try again or email me."
   }
 }

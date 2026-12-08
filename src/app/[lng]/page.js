@@ -1,7 +1,7 @@
 "use client";
 
 //Libraries
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { use, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -12,7 +12,7 @@ import {
 import Image from "next/image";
 import { isMobile } from "react-device-detect";
 import { UilEnvelope } from "@iconscout/react-unicons";
-import Lottie from "lottie-react";
+import Lottie from "@/components/LottieClient";
 import linkedinAnimation from "/public/linkedin-json.json";
 import workingAnimation from "/public/dev-json.json";
 import githubAnimation from "/public/github-json.json";
@@ -28,7 +28,6 @@ import Link from "next/link";
 import ReactLogo from "@/components/ReactLogo";
 import { Contact } from "@/components/Contact";
 import { CardExtended } from "@/components/CardExtended";
-import i18next from "i18next";
 import {
   SFPro_bold,
   SFPro_light,
@@ -39,14 +38,15 @@ import {
 import WordCloud from "@/components/WordCloud";
 import SvgDraw from "@/components/SvgDraw";
 
-export default function Home({ params: { lng } }) {
+export default function Home({ params }) {
+  const { lng } = use(params);
   const { t } = useTranslation(lng);
   const [cardSelected, setCardSelected] = useState(null);
 
   return (
     <motion.div
       layout
-      className={`wrapper ${isMobile && "mobile"} ${SFPro_light.className}`}
+      className={`wrapper ${isMobile ? "mobile" : ""} ${SFPro_light.className}`}
     >
       {/* Card showing my picture + name with effect */}
 
@@ -84,21 +84,21 @@ export default function Home({ params: { lng } }) {
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
         >
-          <a target="_blank" href="mailto:contact@valeredouille.com" alt="mail">
+          <a target="_blank" href="mailto:contact@valeredouille.com" aria-label="Email">
             <UilEnvelope className="link mail" />
           </a>
 
           <a
             href="https://www.linkedin.com/in/val%C3%A8re-douill%C3%A9-78b267a8/"
-            target="__blank"
-            alt="linkedin"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"
           >
             <Lottie
               className="link linkedin"
               animationData={linkedinAnimation}
             />
           </a>
-          <a href="https://github.com/valeredou" target="__blank">
+          <a href="https://github.com/valeredou" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <Lottie className="link github" animationData={githubAnimation} />
           </a>
         </motion.div>
@@ -107,28 +107,26 @@ export default function Home({ params: { lng } }) {
           animate={{ y: 0, opacity: 1 }}
           className="flags-container"
         >
-          <Image
-            alt="fr"
-            onClick={() => {
-              i18next.changeLanguage("fr");
-            }}
-            className="flag"
-            width={50}
-            height={20}
-            src="/fr.png"
-          />
+          <Link href="/fr" aria-label="Français" hrefLang="fr">
+            <Image
+              alt="fr"
+              className="flag"
+              width={50}
+              height={20}
+              src="/fr.png"
+              />
+          </Link>
           {"|"}
 
-          <Image
-            alt="en"
-            onClick={() => {
-              i18next.changeLanguage("en");
-            }}
-            className="flag"
-            width={50}
-            height={20}
-            src="/en.png"
-          />
+          <Link href="/en" aria-label="English" hrefLang="en">
+            <Image
+              alt="en"
+              className="flag"
+              width={50}
+              height={20}
+              src="/en.png"
+              />
+          </Link>
           {/* <img src="fr.png" />
           <img src="en.png" /> */}
         </motion.div>
@@ -161,7 +159,7 @@ export default function Home({ params: { lng } }) {
           whileInView={{ opacity: 1, bottom: "-250px" }}
           whileHover={{ bottom: "-280px", rotate: 20 }}
           href="/images/CV-VD.pdf"
-          target="__blank"
+          target="_blank" rel="noopener noreferrer"
           className="CV-container"
         >
           <Image
