@@ -1,0 +1,143 @@
+// Cadre qui contient le portfolio : dans la page (avant la 3D) ou dans l'écran
+.portfolio-frame {
+  container: portfolio / inline-size;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: $color-background;
+}
+
+// Quand la 3D est active, la fenêtre ne défile plus : on défile dans l'écran
+html.has-3d,
+html.has-3d body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.intro-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.intro-title {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate3d(-50%, -40%, 0);
+  font-weight: 400;
+  font-size: 7em;
+  letter-spacing: -0.045em;
+  line-height: 150px;
+  pointer-events: none;
+
+  @include viewport-phone-only() {
+    top: 35%;
+    transform: translate3d(-50%, -50%, 0);
+    font-size: 4em;
+    line-height: 70px;
+  }
+}
+
+.click-container {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
+  @include viewport-phone-only() {
+    top: 120px;
+  }
+
+  .click {
+    text-transform: uppercase;
+    font-size: 1rem;
+    color: #b0b0b0;
+    min-width: 100px;
+  }
+
+  .lottie-animation {
+    margin-top: 10px;
+    width: 30px;
+  }
+}
+
+.htmlScreen,
+.htmlScreenMobile {
+  background: #141417;
+}
+
+// Mêmes dimensions que l'ancienne iframe
+.htmlScreen .screen {
+  width: 1700px;
+  height: 1080px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.htmlScreenMobile {
+  border-radius: 47.3px;
+  position: relative;
+
+  .screen {
+    width: 390px;
+    height: 844px;
+    border-radius: 47.3px;
+    overflow: hidden;
+  }
+}
+
+.close {
+  color: #141417;
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: -70px;
+  right: -20px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.touchbar {
+  background-color: black;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.movement,
+.esc {
+  background: #363636;
+  color: #ffffff !important;
+  border-radius: 5px;
+  font-size: 20px;
+  padding: 2px 15px;
+  cursor: pointer;
+}
+
+.intro-loader {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}

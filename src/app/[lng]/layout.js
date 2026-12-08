@@ -1,4 +1,4 @@
-import "../../public/css/index.css";
+import "@/styles/index.scss";
 import { Inter } from "next/font/google";
 import { dir } from "i18next";
 import { languages } from "../i18n/settings";
