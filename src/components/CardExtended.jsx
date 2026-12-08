@@ -31,8 +31,8 @@ export function CardExtended({ id, setCardSelected, isSelected, t }) {
             className="card-image-container"
             layoutId={`card-image-container-${id}`}
           >
-            <a href={website} alt={title} target="__blank">
-              <img className="card-image" src={`images/${id}.png`} alt="" />
+            <a href={website} aria-label={title} target="_blank" rel="noopener noreferrer">
+              <img className="card-image" src={`/images/${id}.png`} alt="" />
             </a>
           </motion.div>
           <motion.div
@@ -40,7 +40,7 @@ export function CardExtended({ id, setCardSelected, isSelected, t }) {
             layoutId={`title-container-${id}`}
           >
             <h2>{title}</h2>
-            <motion.a href={website} target="__blank">
+            <motion.a href={website} target="_blank" rel="noopener noreferrer">
               {t("work.voir_site")}
             </motion.a>
           </motion.div>

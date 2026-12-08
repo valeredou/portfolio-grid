@@ -13,27 +13,29 @@ const CardHero = ({ t }) => {
   const name = "Valère Douillé";
 
   useLayoutEffect(() => {
-    // Refs allow you to access DOM nodes
-    console.log(title); // { current: div.box }teste
-    // then we can animate them like so...
-    var timeline = gsap.timeline();
+    // Animation jouée une seule fois au montage, limitée à cette carte
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline();
 
-    timeline.to(".char", {
-      y: "0",
-      stagger: 0.05,
-      delay: 0.2,
-      duration: 0.1,
-    });
+      timeline.to(".char", {
+        y: "0",
+        stagger: 0.05,
+        delay: 0.2,
+        duration: 0.1,
+      });
 
-    timeline.to(
-      job.current,
-      {
-        opacity: 1,
-        duration: 0.5,
-      },
-      ">0.5"
-    );
-  });
+      timeline.to(
+        job.current,
+        {
+          opacity: 1,
+          duration: 0.5,
+        },
+        ">0.5"
+      );
+    }, title);
+
+    return () => ctx.revert();
+  }, []);
   return (
     <Card className="hero" id="VD" animation="left">
       <div ref={title} id="title" className={`title ${SFPro_bold.className}`}>

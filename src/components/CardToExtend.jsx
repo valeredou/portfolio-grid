@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { UilAngleRightB } from "@iconscout/react-unicons";
-import { isMobile } from "react-device-detect";
+import { useIsMobile } from "@/utils/use-is-mobile";
 import { SFPro_bold } from "@/app/fonts";
 import Image from "next/image";
 
@@ -16,6 +16,7 @@ const CardToExtend = ({
   delay,
   image,
 }) => {
+  const isMobile = useIsMobile();
   const initialVariants = {
     left: { x: -100, opacity: 0 },
     right: { x: 100, opacity: 0 },
@@ -58,7 +59,7 @@ const CardToExtend = ({
             >
               <motion.img
                 className="e-survey-logo"
-                src={`images/logo-esurvey-v2.png`}
+                src="/images/logo-esurvey-v2.png"
                 alt=""
               />
             </motion.div>

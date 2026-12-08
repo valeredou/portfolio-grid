@@ -1,10 +1,19 @@
+// Les points de rupture s'appliquent à la largeur du cadre du portfolio
+// (l'écran du Macbook ou de l'iPhone), pas à celle de la fenêtre.
 @mixin for-phone-only {
-  @media (max-width: 599px) {
+  @container portfolio (max-width: 599px) {
     @content;
   }
 }
 @mixin for-low-desktop {
-  @media (max-width: 901px) {
+  @container portfolio (max-width: 901px) {
+    @content;
+  }
+}
+
+// Pour l'intro 3D, qui occupe toute la fenêtre
+@mixin viewport-phone-only {
+  @media (max-width: 599px) {
     @content;
   }
 }

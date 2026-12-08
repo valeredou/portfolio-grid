@@ -3,7 +3,7 @@
 import { SFPro_bold } from "@/app/fonts";
 import { AnimatePresence, motion, useMotionValue } from "framer-motion";
 import { useRef } from "react";
-import { isMobile } from "react-device-detect";
+import { useIsMobile } from "@/utils/use-is-mobile";
 
 const Card = ({
   className,
@@ -14,6 +14,7 @@ const Card = ({
   delay = 0,
 }) => {
   // When this card is selected, attach a wheel event listener
+  const isMobile = useIsMobile();
   const containerRef = useRef(null);
 
   const initialVariants = {

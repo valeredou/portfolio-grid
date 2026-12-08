@@ -6,14 +6,12 @@ acceptLanguage.languages(languages);
 
 export const config = {
   // matcher: '/:lng*'
-  matcher: [
-    "/((?!api|_next/static|_next/image|assets|images|manifest.json|icons-vd|public|favicon.ico|vd-compressed.jpg|sw.js).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|.*\..*).*)"],
 };
 
 const cookieName = "i18next";
 
-export function middleware(req) {
+export function proxy(req) {
   let lng;
   if (req.cookies.has(cookieName))
     lng = acceptLanguage.get(req.cookies.get(cookieName).value);

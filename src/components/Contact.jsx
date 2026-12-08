@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import InfiniteText from "./InfiniteText";
 import { useTranslation } from "@/app/i18n/client";
-import Lottie from "lottie-react";
+import Lottie from "@/components/LottieClient";
 import { UilEnvelope } from "@iconscout/react-unicons";
 import linkedinAnimation from "/public/linkedin-json.json";
 import workingAnimation from "/public/working-json.json";
@@ -35,7 +35,11 @@ export const Contact = (props) => {
           }, 5000);
         },
         (error) => {
-          console.log(error.text);
+          console.error(error?.text ?? error);
+          setFormState("error");
+          setTimeout(() => {
+            setFormState("initial");
+          }, 5000);
         }
       );
   };
@@ -76,27 +80,36 @@ export const Contact = (props) => {
           type="submit"
           value="Send"
           className="submit"
-          style={{ background: formState === "sent" ? "#2ecc40" : "#1d3557" }}
+          disabled={formState === "loading"}
+          style={{
+            background:
+              formState === "sent"
+                ? "#2ecc40"
+                : formState === "error"
+                  ? "#e63946"
+                  : "#1d3557",
+          }}
         >
-          {formState === "loading" && <span class="loader"></span>}
+          {formState === "loading" && <span className="loader"></span>}
           {formState === "initial" && t("contact.envoyer")}
           {formState === "sent" && t("contact.envoye")}
+          {formState === "error" && t("contact.erreur")}
         </button>
       </form>
 
       <div className="links-container">
-        <a target="_blank" href="mailto:contact@valeredouille.com" alt="mail">
+        <a target="_blank" href="mailto:contact@valeredouille.com" aria-label="Email">
           <UilEnvelope className="link mail" />
         </a>
 
         <a
           href="https://www.linkedin.com/in/val%C3%A8re-douill%C3%A9-78b267a8/"
-          target="__blank"
-          alt="linkedin"
+          target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
           <Lottie className="link linkedin" animationData={linkedinAnimation} />
         </a>
-        <a href="https://github.com/valeredou" target="__blank">
+        <a href="https://github.com/valeredou" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <Lottie className="link github" animationData={githubAnimation} />
         </a>
       </div>

@@ -19,7 +19,6 @@
     "tag": "Projets",
     "intro1": "Au long de ma carrière, j'ai été amené à travailler sur différents projets, certains publics et d'autres privés.",
     "intro2": "Voici une sélection de 3 projets publics que j'ai développé dernièrement.",
-
     "presentation": "Présentation",
     "tech": "Technique",
     "techno_utilise": "Technologies utilisées",
@@ -44,6 +43,7 @@
     "message": "Votre message",
     "text": "J'ai un projet, pouvons nous prendre contact pour en discuter ?",
     "envoyer": "Envoyer",
-    "envoye": "Envoyé ! "
+    "envoye": "Envoyé ! ",
+    "erreur": "Échec de l'envoi, réessayez ou écrivez-moi par email."
   }
 }

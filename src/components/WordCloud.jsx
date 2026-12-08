@@ -7,11 +7,9 @@ import {
   Text,
   TrackballControls,
 } from "@react-three/drei";
-import { generate } from "random-words";
 import { isMobile } from "react-device-detect";
 
 const wordList = [
-  "",
   "HTML",
   "CSS",
   "React",
@@ -28,16 +26,13 @@ const wordList = [
   "NOSql",
 ];
 
-const generateWord = (number) => {
-  var newNumber = number;
-
-  return wordList[newNumber];
-};
+// Parcourt toute la liste : chaque position de la sphère reçoit le mot suivant
+const generateWord = (index) => wordList[index % wordList.length];
 
 function Word({ children, ...props }) {
   const color = new THREE.Color();
   const fontProps = {
-    font: "/Inter-Bold.woff",
+    font: "/fonts/SFPRODISPLAYBOLD.OTF",
     fontSize: 2.5,
     letterSpacing: -0.05,
     lineHeight: 1,
@@ -72,7 +67,6 @@ function Word({ children, ...props }) {
         ref={ref}
         onPointerOver={over}
         onPointerOut={out}
-        onClick={() => console.log("clicked")}
         {...fontProps}
       >
         {children}
@@ -134,7 +128,7 @@ function Cloud({ count = 4, radius = 20 }) {
           new THREE.Vector3().setFromSpherical(
             spherical.set(radius, phiSpan * i, thetaSpan * j)
           ),
-          generateWord(i),
+          generateWord((i - 1) * count + j),
         ]);
     return temp;
   }, [count, radius]);

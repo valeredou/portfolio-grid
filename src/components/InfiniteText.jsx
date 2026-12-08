@@ -63,10 +63,8 @@ const InfiniteText = ({ lng }) => {
   const isScrolling = useRef(false);
   const constraintsRef = useRef(null);
 
-  var innerWidth = 1200;
-  if (typeof window !== "undefined") {
-    innerWidth = window.innerWidth;
-  }
+  // Largeur de référence fixe : lire window ici créait un écart serveur / navigateur
+  const innerWidth = 1200;
 
   const { t } = useTranslation(lng);
   const _ = {
@@ -78,7 +76,7 @@ const InfiniteText = ({ lng }) => {
   };
 
   const x = useRef(0);
-  const w = useRef(innerWidth).current;
+  const w = innerWidth;
   const speed = useSpring(_.speed, {
     damping: 40,
     stiffness: 200,
