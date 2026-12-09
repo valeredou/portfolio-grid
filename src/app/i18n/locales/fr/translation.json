@@ -7,10 +7,10 @@
     "text1": "Basé à Lille, j'ai passé plus de cinq ans chez MIS Group avant de devenir freelance en 2023. J'interviens aujourd'hui pour TotalEnergies, via WayKonect, sur un portail B2B de gestion de la mobilité professionnelle.",
     "text2": "J'attache une attention particulière à la qualité du code, aux tests automatisés, à l'accessibilité (WCAG / RGAA) et à la fiabilité des mises en ligne.",
     "text3": "N'hésitez pas à me contacter, je serai ravi d'échanger sur votre projet.",
-    "sur_mesure": "Site sur-mesure",
-    "sur_mesure_texte": "Qu'il s'agisse d'un projet de site vitrine, de site e-commerce, je peux vous aider à vous démarquer des centaines de sites existant en utilisant des technologies de pointe.",
-    "plateforme": "Plateforme / SaaS",
-    "plateforme_texte": "Amélioration d'une plateforme existante ? Création de nouvelles fonctionnalités ? Projet de SaaS ? A travers mon expérience en entreprise, j'ai acquis les compétences permettant de mettre en place vos idées."
+    "sur_mesure": "Web et mobile",
+    "sur_mesure_texte": "Applications React, Next.js et React Native avec Expo, de la maquette Figma jusqu'à la mise en production.",
+    "plateforme": "Design System et qualité",
+    "plateforme_texte": "Composants réutilisables et accessibles (MUI, Storybook), tests Jest et Playwright, CI/CD et feature flags pour livrer en confiance."
   },
   "skills": "Compétences",
   "service": "Services",
@@ -45,5 +45,50 @@
     "envoyer": "Envoyer",
     "envoye": "Envoyé ! ",
     "erreur": "Échec de l'envoi, réessayez ou écrivez-moi par email."
+  },
+  "mobility": {
+    "subtitle": "TotalEnergies · portail B2B",
+    "presentation": "Portail B2B de TotalEnergies qui permet aux entreprises de gérer leurs cartes, badges et collaborateurs, de piloter leur flotte et de suivre leurs dépenses de mobilité.",
+    "technique": "Au sein d'une équipe de six développeurs, j'ai contribué à une bibliothèque de génération de formulaires pour refondre le parcours de commande de cartes, créé un champ de recherche accessible pour le Design System et optimisé les appels avec TanStack Query (6× moins de requêtes à l'accueil). Tests Jest (89 % de couverture) et Playwright, déploiements progressifs avec Unleash, monitoring avec Dynatrace."
+  },
+  "reconomia": {
+    "subtitle": "Boulanger · 2 applications mobiles",
+    "presentation": "Deux applications mobiles pour Reconomia, startup du groupe Boulanger spécialisée dans le reconditionnement d'électroménager : Artisan gère le reconditionnement, Qualification l'évaluation des produits en entrepôt, avec scan de QR code.",
+    "technique": "J'ai conçu l'architecture d'Artisan à partir des maquettes Figma et développé l'application from scratch, avec Keycloak pour l'authentification et des interfaces animées avec Reanimated. Sur Qualification, j'ai refondu le state management avec React Context et XState."
+  },
+  "stamina": {
+    "subtitle": "Application iOS en 3D · en cours",
+    "presentation": "Application de course à pied où des amis s'affrontent, seuls ou en groupe, dans un monde en 3D.",
+    "technique": "Développée avec React Native et Expo, la 3D interactive repose sur React Three Fiber. Un workflow assisté par IA sert à cadrer les fonctionnalités et à documenter le contexte du projet."
+  },
+  "experiences": {
+    "title": "Expériences",
+    "items": [
+      {
+        "role": "Frontend Software Engineer",
+        "company": "WayKonect / TotalEnergies",
+        "dates": "Depuis décembre 2024 · Freelance",
+        "text": "Portail B2B Mobility Business : refonte du parcours de commande de cartes, évolution du Design System MUI, refonte de la facturation. 6× moins de requêtes à l'accueil grâce à TanStack Query, 89 % de couverture de tests."
+      },
+      {
+        "role": "Développeur front-end",
+        "company": "Reconomia (Hub Boulanger)",
+        "dates": "Février à août 2024 · Freelance",
+        "text": "Deux applications mobiles React Native / Expo pour le reconditionnement d'électroménager, dont une développée from scratch (Keycloak, Reanimated, XState)."
+      },
+      {
+        "role": "Développeur front-end",
+        "company": "Studio Givré / Talion Films",
+        "dates": "Septembre à novembre 2023 · Freelance",
+        "text": "Deux sites vitrines animés, des maquettes Figma à l'intégration dans Contentful."
+      },
+      {
+        "role": "Développeur front-end",
+        "company": "MIS Group",
+        "dates": "Novembre 2017 à février 2023 · CDI",
+        "text": "Plateforme d'enquêtes e-survey en React et MobX, CRM interne et questionnaires sur mesure."
+      }
+    ],
+    "formation": "DUT Informatique, Université Grenoble Alpes (2014–2017)"
   }
 }

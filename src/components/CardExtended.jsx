@@ -7,7 +7,7 @@ import { isMobile } from "react-device-detect";
 import { SFPro_bold } from "@/app/fonts";
 
 export function CardExtended({ id, setCardSelected, isSelected, t }) {
-  const { title, website, tags } = cardData.find((item) => item.id === id);
+  const { title, website, tags, image } = cardData.find((item) => item.id === id);
 
   return (
     <>
@@ -27,22 +27,26 @@ export function CardExtended({ id, setCardSelected, isSelected, t }) {
       ></motion.div>
       <div className="card-content-container open">
         <motion.div className="card-content" layoutId={`card-container-${id}`}>
-          <motion.div
-            className="card-image-container"
-            layoutId={`card-image-container-${id}`}
-          >
-            <a href={website} aria-label={title} target="_blank" rel="noopener noreferrer">
-              <img className="card-image" src={`/images/${id}.png`} alt="" />
-            </a>
-          </motion.div>
+          {image && (
+            <motion.div
+              className="card-image-container"
+              layoutId={`card-image-container-${id}`}
+            >
+              <a href={website} aria-label={title} target="_blank" rel="noopener noreferrer">
+                <img className="card-image" src={image} alt="" />
+              </a>
+            </motion.div>
+          )}
           <motion.div
             className={`title-container ${SFPro_bold}`}
             layoutId={`title-container-${id}`}
           >
             <h2>{title}</h2>
-            <motion.a href={website} target="_blank" rel="noopener noreferrer">
-              {t("work.voir_site")}
-            </motion.a>
+            {website && (
+              <motion.a href={website} target="_blank" rel="noopener noreferrer">
+                {t("work.voir_site")}
+              </motion.a>
+            )}
           </motion.div>
 
           {isSelected && (

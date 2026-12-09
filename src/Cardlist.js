@@ -59,4 +59,52 @@ export const cardData = [
     animation: "left",
     delay: 0.25,
   },
+  // Mobility Business (TotalEnergies)
+  {
+    id: "mobility",
+    category: "work.tag",
+    title: "Mobility Business",
+    subtitle: "mobility.subtitle",
+    tags: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "GraphQL",
+      "TanStack Query",
+      "MUI",
+      "Storybook",
+      "Jest",
+      "Playwright",
+    ],
+    animation: "left",
+    delay: 0.1,
+  },
+  // Reconomia
+  {
+    id: "reconomia",
+    category: "work.tag",
+    title: "Reconomia",
+    subtitle: "reconomia.subtitle",
+    tags: ["React Native", "Expo", "TypeScript", "Keycloak", "Reanimated", "XState"],
+    animation: "top",
+    delay: 0.15,
+  },
+  // Stamina
+  {
+    id: "stamina",
+    category: "work.tag",
+    title: "Stamina",
+    subtitle: "stamina.subtitle",
+    tags: [
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Three.js",
+      "React Three Fiber",
+      "Supabase",
+      "Reanimated",
+    ],
+    animation: "right",
+    delay: 0.2,
+  },
 ];

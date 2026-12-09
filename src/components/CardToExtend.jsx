@@ -15,6 +15,8 @@ const CardToExtend = ({
   animation,
   delay,
   image,
+  subtitle,
+  t,
 }) => {
   const isMobile = useIsMobile();
   const initialVariants = {
@@ -69,6 +71,7 @@ const CardToExtend = ({
             layout
             // layoutId={`title-container-${id}`}
           >
+            {image && (
             <motion.span
               className="site-image-container"
               initial={{ opacity: 0, bottom: "-100px" }}
@@ -83,6 +86,7 @@ const CardToExtend = ({
                 height={700}
               />
             </motion.span>
+            )}
             <span className="tag">{category}</span>
 
             {id !== "esurvey" && (
@@ -90,6 +94,7 @@ const CardToExtend = ({
                 {title}
               </motion.h2>
             )}
+            {subtitle && t && <p className="subtitle">{t(subtitle)}</p>}
           </motion.div>
         </motion.div>
         {!isSelected && (

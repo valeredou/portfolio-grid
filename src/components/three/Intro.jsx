@@ -64,7 +64,10 @@ export default function Intro({ lng, onScreen }) {
         />
       </web.h1>
       <Loader />
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, -30], fov: 35 }} className="intro-canvas">
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, -30], fov: 35 }} className="intro-canvas"
+        // Un clic n'importe où sur la scène ouvre l'écran, pas seulement sur l'appareil
+        onPointerMissed={() => showClick && setOpen(true)}
+      >
         <three.pointLight position={[10, 10, 10]} intensity={2} color="#f0f0f0" />
         <Suspense fallback={null}>
           {/* L'appareil est monté dès le départ pour que l'écran (et le contenu) existe tout de suite */}

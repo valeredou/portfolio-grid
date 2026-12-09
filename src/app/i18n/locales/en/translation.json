@@ -7,10 +7,10 @@
     "text1": "Based in Lille, I spent over five years at MIS Group before going freelance in 2023. I currently work for TotalEnergies, through WayKonect, on a B2B portal for managing business mobility.",
     "text2": "I pay close attention to code quality, automated testing, accessibility (WCAG / RGAA) and reliable releases.",
     "text3": "Feel free to reach out, I'd be glad to talk about your project.",
-    "sur_mesure": "Custom Website",
-    "sur_mesure_texte": "Whether it's a project for a showcase website or an e-commerce site, I can help you stand out from the hundreds of existing sites by using cutting-edge technologies.",
-    "plateforme": "Platform / SaaS",
-    "plateforme_texte": "Improvement of an existing platform? Creation of new features? SaaS project? Through my corporate experience, I have acquired the skills necessary to implement your ideas."
+    "sur_mesure": "Web and mobile",
+    "sur_mesure_texte": "React, Next.js and React Native (Expo) applications, from Figma mockups to production.",
+    "plateforme": "Design System and quality",
+    "plateforme_texte": "Reusable, accessible components (MUI, Storybook), Jest and Playwright tests, CI/CD and feature flags to ship with confidence."
   },
   "skills": "Skills",
   "service": "Services",
@@ -45,5 +45,50 @@
     "envoyer": "Send",
     "envoye": "Sent!",
     "erreur": "Sending failed, please try again or email me."
+  },
+  "mobility": {
+    "subtitle": "TotalEnergies · B2B portal",
+    "presentation": "TotalEnergies' B2B portal where companies manage their fuel cards, badges and employees, run their fleet and track mobility spending.",
+    "technique": "In a team of six developers, I helped build a form generation library to redesign the card ordering flow, created an accessible search field for the Design System and optimized data fetching with TanStack Query (6× fewer requests on the home page). Jest (89% coverage) and Playwright tests, progressive rollouts with Unleash, monitoring with Dynatrace."
+  },
+  "reconomia": {
+    "subtitle": "Boulanger · 2 mobile apps",
+    "presentation": "Two mobile apps for Reconomia, a Boulanger group startup refurbishing home appliances: Artisan manages refurbishment, Qualification evaluates products in the warehouse, with QR code scanning.",
+    "technique": "I designed Artisan's architecture from Figma mockups and built the app from scratch, with Keycloak authentication and animated interfaces using Reanimated. On Qualification, I reworked state management with React Context and XState."
+  },
+  "stamina": {
+    "subtitle": "3D iOS app · in progress",
+    "presentation": "Running app where friends compete, solo or in groups, in a 3D world.",
+    "technique": "Built with React Native and Expo, with interactive 3D powered by React Three Fiber. An AI-assisted workflow helps scope features and document project context."
+  },
+  "experiences": {
+    "title": "Experience",
+    "items": [
+      {
+        "role": "Frontend Software Engineer",
+        "company": "WayKonect / TotalEnergies",
+        "dates": "Since December 2024 · Freelance",
+        "text": "Mobility Business B2B portal: card ordering flow redesign, MUI Design System work, billing redesign. 6× fewer requests on the home page with TanStack Query, 89% test coverage."
+      },
+      {
+        "role": "Front-end developer",
+        "company": "Reconomia (Hub Boulanger)",
+        "dates": "February to August 2024 · Freelance",
+        "text": "Two React Native / Expo mobile apps for appliance refurbishment, one built from scratch (Keycloak, Reanimated, XState)."
+      },
+      {
+        "role": "Front-end developer",
+        "company": "Studio Givré / Talion Films",
+        "dates": "September to November 2023 · Freelance",
+        "text": "Two animated showcase websites, from Figma mockups to Contentful integration."
+      },
+      {
+        "role": "Front-end developer",
+        "company": "MIS Group",
+        "dates": "November 2017 to February 2023 · Permanent",
+        "text": "e-survey platform in React and MobX, internal CRM and custom surveys."
+      }
+    ],
+    "formation": "Computer Science degree (DUT), Université Grenoble Alpes (2014–2017)"
   }
 }

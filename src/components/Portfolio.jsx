@@ -284,9 +284,35 @@ export default function Portfolio({ lng }) {
             setCardSelected={setCardSelected}
             className={card.id}
             category={t("work.tag")}
+            t={t}
           />
         );
       })}
+
+      {/******************************************************
+
+          EXPÉRIENCES
+
+          ******************************************************/}
+
+      <Card
+        className={"experiences"}
+        title={t("experiences.title")}
+        animation="bottom"
+      >
+        <ol className="timeline">
+          {t("experiences.items", { returnObjects: true }).map((item) => (
+            <li key={item.company} className="timeline-item">
+              <div className="dates">{item.dates}</div>
+              <h3 className={SFPro_semibold.className}>
+                {item.role} · {item.company}
+              </h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="formation">{t("experiences.formation")}</p>
+      </Card>
 
       {/******************************************************
           
