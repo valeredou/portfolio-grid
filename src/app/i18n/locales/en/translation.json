@@ -90,5 +90,10 @@
       }
     ],
     "formation": "Computer Science degree (DUT), Université Grenoble Alpes (2014–2017)"
+  },
+  "credits": {
+    "intro": "3D models:",
+    "by": "by",
+    "licence": "licensed under"
   }
 }

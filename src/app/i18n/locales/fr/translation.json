@@ -90,5 +90,10 @@
       }
     ],
     "formation": "DUT Informatique, Université Grenoble Alpes (2014–2017)"
+  },
+  "credits": {
+    "intro": "Modèles 3D :",
+    "by": "par",
+    "licence": "sous licence"
   }
 }

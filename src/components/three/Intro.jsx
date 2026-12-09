@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { a as three } from "@react-spring/three";
 import { useSpring, a as web } from "@react-spring/web";
-import { ContactShadows, Html, OrbitControls, useProgress } from "@react-three/drei";
+import { ContactShadows, Environment, Html, Lightformer, OrbitControls, useProgress } from "@react-three/drei";
 import { isMobile } from "react-device-detect";
 import { TypeAnimation } from "react-type-animation";
 import Lottie from "@/components/LottieClient";
@@ -45,6 +45,8 @@ export default function Intro({ lng, onScreen }) {
   return (
     <web.main
       className="intro-scene"
+      // Un clic n'importe où sur la scène ouvre l'écran, pas seulement sur l'appareil
+      onClick={() => showClick && !open && setOpen(true)}
       style={{
         background: spring.open.to([0, 1], ["#f0f0f0", mobile ? "#f0f0f0" : "#0b1727"]),
       }}
@@ -64,10 +66,19 @@ export default function Intro({ lng, onScreen }) {
         />
       </web.h1>
       <Loader />
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, -30], fov: 35 }} className="intro-canvas"
-        // Un clic n'importe où sur la scène ouvre l'écran, pas seulement sur l'appareil
-        onPointerMissed={() => showClick && setOpen(true)}
-      >
+      {open && !mobile && (
+        <button
+          type="button"
+          className="intro-close"
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen(false);
+          }}
+        >
+          {lng === "fr" ? "Fermer (Échap)" : "Close (Esc)"}
+        </button>
+      )}
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, -30], fov: 35 }} className="intro-canvas">
         <three.pointLight position={[10, 10, 10]} intensity={2} color="#f0f0f0" />
         <Suspense fallback={null}>
           {/* L'appareil est monté dès le départ pour que l'écran (et le contenu) existe tout de suite */}
@@ -103,12 +114,19 @@ export default function Intro({ lng, onScreen }) {
                 open={open}
                 setOpen={setOpen}
                 onScreen={onScreen}
-                lng={lng}
-                hinge={spring.open.to([0, 1], [1.575, -0.425])}
+                ready={showClick}
+                hinge={spring.open.to([0, 1], [0, -1.92])}
               />
             )}
           </group>
         </Suspense>
+        {/* Éclairage studio généré localement, sans fichier HDR externe */}
+        <Environment resolution={256}>
+          <Lightformer intensity={2} position={[0, 5, -9]} scale={[10, 10, 1]} />
+          <Lightformer intensity={1.5} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[20, 1, 1]} />
+          <Lightformer intensity={1.5} position={[5, 1, -1]} rotation-y={-Math.PI / 2} scale={[20, 1, 1]} />
+          <Lightformer intensity={1} position={[0, 4, 9]} rotation-y={Math.PI} scale={[10, 3, 1]} />
+        </Environment>
         <OrbitControls enableZoom={false} enabled={!open} />
         <ContactShadows position={[0, -4.5, 0]} opacity={0.4} scale={20} blur={1.75} far={4.5} />
       </Canvas>

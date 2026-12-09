@@ -6,37 +6,50 @@ import { useFrame } from "@react-three/fiber";
 import { Html, useGLTF } from "@react-three/drei";
 import { a as three } from "@react-spring/three";
 
+/*
+  Modèle : « MacBook Pro PROLED XDR » par Ranguel
+  https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08
+  Licence CC BY 4.0. Converti en GLB (Draco + textures WebP 1024 px) avec gltf-transform,
+  sans cartes de normales (grain parasite une fois réduites), l'image d'écran (remplacée par le site)
+  ni les extensions specular / transmission (shader physique trop lourd).
+*/
+
+const MODEL = "/macbook.glb";
+// Le modèle est en mètres : on l'agrandit à l'échelle de la scène
+const SCALE = 22;
+// Écran OLED dans le repère du capot (mesuré dans le fichier)
+const SCREEN = { width: 0.3022, height: 0.1988, centerZ: 0.1095, y: 0.0052 };
+// Taille en pixels du contenu affiché dans l'écran
+export const SCREEN_PX = { width: 1700, height: Math.round((1700 * SCREEN.height) / SCREEN.width) };
+
 const dummy = new THREE.Vector3();
 const lookAtPos = new THREE.Vector3(0, 0, 0);
 
-export default function Macbook({ open, setOpen, hinge, onScreen, lng, ...props }) {
+export default function Macbook({ open, hinge, onScreen, ready = true, ...props }) {
   const group = useRef();
-  const { nodes, materials } = useGLTF("/mac-draco.glb", "/draco/");
+  const { nodes } = useGLTF(MODEL, "/draco/");
   const [hovered, setHovered] = useState(false);
-  // Active ou coupe le léger mouvement de l'ordinateur
-  const [movement, setMovement] = useState(true);
-
-  const labels =
-    lng === "fr"
-      ? { disable: "Désactiver le mouvement", enable: "Activer le mouvement" }
-      : { disable: "Disable movement", enable: "Enable movement" };
 
   useEffect(() => {
     document.body.style.cursor = hovered && !open ? "pointer" : "auto";
   }, [hovered, open]);
 
   useFrame((state) => {
-    if (movement) {
-      group.current.position.y = THREE.MathUtils.lerp(group.current.position.y, open ? -2.5 : -4.3, 0.1);
-    } else {
-      group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, 0, 0.1);
-      group.current.rotation.z = THREE.MathUtils.lerp(group.current.rotation.z, 0, 0.1);
-      group.current.position.y = THREE.MathUtils.lerp(group.current.position.y, open ? -2 : -4.3, 0.1);
-    }
-    state.camera.position.lerp(dummy.set(1, open ? 2 : 0, open ? -8.75 : -30), 0.1);
+    group.current.position.y = THREE.MathUtils.lerp(group.current.position.y, open ? -2.2 : -3.6, 0.1);
+    state.camera.position.lerp(dummy.set(0, open ? 2.2 : 0, open ? -9.5 : -30), 0.1);
     state.camera.lookAt(lookAtPos);
     state.camera.updateProjectionMatrix();
   });
+
+  // Reprend les maillages du fichier en gardant leur matériau
+  const meshes = (parent) =>
+    parent.children
+      .filter((c) => c.isMesh)
+      .map((m) => <mesh key={m.name} geometry={m.geometry} material={m.material} castShadow />);
+
+  const oled = nodes.Object_16;
+  const root = nodes.MacBook_Pro_PROLED_XDR_3;
+
 
   return (
     <group
@@ -46,61 +59,40 @@ export default function Macbook({ open, setOpen, hinge, onScreen, lng, ...props 
       onPointerOut={() => setHovered(false)}
       dispose={null}
     >
-      <three.group rotation-x={hinge} position={[0, -0.04, 0.41]}>
-        <group position={[0, 2.96, -0.13]} rotation={[Math.PI / 2, 0, 0]}>
-          <mesh material={materials.aluminium} geometry={nodes['Cube008'].geometry} />
-          <mesh material={materials['matte.001']} geometry={nodes['Cube008_1'].geometry} />
-          <mesh material={materials['screen.001']} geometry={nodes['Cube008_2'].geometry}>
-            <Html
-              className='htmlScreen'
-              rotation-x={-Math.PI / 2}
-              position={[0, 0.05, -0.09]}
-              // distanceFactor={3.3}
-              distanceFactor={2}
-              transform
-              occlude='blending'
-              pointerEvents={open ? 'initial' : 'none'}
-            >
-              {/* Le contenu du portfolio est rendu ici par un portail React */}
-              <div className='screen' ref={onScreen} />
-            </Html>
+      <group scale={SCALE} position={[0, 0, 0.9]}>
+       <group position={root.position}>
+        <group position={nodes.Bottom_case_0.position}>{meshes(nodes.Bottom_case_0)}</group>
+        <group position={nodes.Top_case_2.position}>{meshes(nodes.Top_case_2)}</group>
+        {/* Capot : seule pièce animée */}
+        <three.group position={nodes.Lid_1.position} rotation-x={hinge}>
+          {nodes.Lid_1.children
+            // Les vitres de l'écran sont retirées : elles voileraient le site affiché dessous
+            // Les vitres de l'écran sont retirées : elles voileraient le site affiché dessous
+            .filter((c) => c.isMesh && c !== oled && !/glass/i.test(c.material?.name ?? ""))
+            .map((m) => (
+              <mesh key={m.name} geometry={m.geometry} material={m.material} />
+            ))}
+          <mesh geometry={oled.geometry}>
+            <meshBasicMaterial color="#141417" />
           </mesh>
-        </group>
-      </three.group>
-      <mesh material={materials.keys} geometry={nodes.keyboard.geometry} position={[1.79, 0, 3.45]} />
-      <group position={[0, -0.1, 3.39]}>
-        <mesh material={materials.aluminium} geometry={nodes['Cube002'].geometry} />
-        <mesh material={materials.trackpad} geometry={nodes['Cube002_1'].geometry} />
+          <Html
+            className="htmlScreen"
+            transform
+            occlude="blending"
+            position={[0, SCREEN.y, SCREEN.centerZ]}
+            rotation={[Math.PI / 2, 0, 0]}
+            distanceFactor={(SCREEN.width * 400) / SCREEN_PX.width}
+            pointerEvents={open ? "auto" : "none"}
+            style={{ opacity: ready ? 1 : 0, transition: "opacity 0.3s" }}
+          >
+            {/* Le contenu du portfolio est rendu ici par un portail React */}
+            <div className="screen" ref={onScreen} />
+          </Html>
+        </three.group>
+       </group>
       </group>
-      <mesh material={materials.touchbar} geometry={nodes.touchbar.geometry} position={[0, -0.03, 1.2]}>
-        <Html
-          transform
-          occlude='blending'
-          rotation={[-Math.PI / 2, 0, 0]}
-          position={[-2.35, 0.05, 0]}
-          className='touchbar'
-          distanceFactor={3}
-        >
-          <div
-            className='esc'
-            onPointerOver={() => setHovered(true)}
-            onPointerOut={() => setHovered(false)}
-            onClick={() => setOpen(false)}
-          >
-            {'esc'}
-          </div>
-          <div
-            className='movement'
-            onPointerOver={() => setHovered(true)}
-            onPointerOut={() => setHovered(false)}
-            onClick={() => setMovement(!movement)}
-          >
-            {movement ? labels.disable : labels.enable}
-          </div>
-        </Html>
-      </mesh>
     </group>
-  )
+  );
 }
 
-useGLTF.preload("/mac-draco.glb", "/draco/");
+useGLTF.preload(MODEL, "/draco/");

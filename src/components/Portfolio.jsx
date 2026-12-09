@@ -323,6 +323,18 @@ export default function Portfolio({ lng }) {
       <Card className={"contact"} animation="bottom">
         <Contact lng={lng} />
       </Card>
+
+      {/* Crédits des modèles 3D (licence CC BY 4.0) */}
+      <footer className="credits">
+        {t("credits.intro")}{" "}
+        <a href="https://sketchfab.com/3d-models/macbook-pro-proled-xdr-3e67c4dc4c124d94a33489f844584d08" target="_blank" rel="noopener noreferrer">MacBook Pro PROLED XDR</a>{" "}
+        {t("credits.by")}{" "}
+        <a href="https://sketchfab.com/Ranguel" target="_blank" rel="noopener noreferrer">Ranguel</a>,{" "}
+        <a href="https://sketchfab.com/3d-models/iphone-12-pro-05dfc991665e45c68c8b7062136c0c6e" target="_blank" rel="noopener noreferrer">iPhone 12 Pro</a>{" "}
+        {t("credits.by")} DatSketch,{" "}
+        {t("credits.licence")}{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+      </footer>
     </motion.div>
   );
 }
