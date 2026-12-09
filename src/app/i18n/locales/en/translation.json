@@ -1,12 +1,12 @@
 {
   "hello": "Hello",
-  "developpeur": "Web Developer",
-  "intro": " I am a freelance web developer specializing in front-end web development for the past 6 years. I am passionate about creating beautiful interfaces, UX, and fast websites.",
+  "developpeur": "Frontend Software Engineer",
+  "intro": "I'm a freelance front-end developer specializing in React and TypeScript. Since 2017, I've been building and evolving web and mobile applications alongside product teams, from development to production monitoring.",
   "about": {
     "title": "About",
-    "text1": "Based in Lille, I have several years of experience in corporate development, which has allowed me to gain a comprehensive understanding of the web industry. ",
-    "text2": "My main goal is to provide pleasant user experiences by creating aesthetic and intuitive interfaces. I firmly believe that design and functionality go hand in hand to deliver quality websites.",
-    "text3": "Feel free to contact me. I would be delighted to discuss your project and contribute to its success.",
+    "text1": "Based in Lille, I spent over five years at MIS Group before going freelance in 2023. I currently work for TotalEnergies, through WayKonect, on a B2B portal for managing business mobility.",
+    "text2": "I pay close attention to code quality, automated testing, accessibility (WCAG / RGAA) and reliable releases.",
+    "text3": "Feel free to reach out, I'd be glad to talk about your project.",
     "sur_mesure": "Custom Website",
     "sur_mesure_texte": "Whether it's a project for a showcase website or an e-commerce site, I can help you stand out from the hundreds of existing sites by using cutting-edge technologies.",
     "plateforme": "Platform / SaaS",
@@ -18,15 +18,15 @@
     "title": "Projects",
     "tag": "Project",
     "intro1": "Throughout my career, I've worked on a variety of projects, some public and some private.",
-    "intro2": "Here's a selection of 3 public projects I've been developing lately",
+    "intro2": "Here's a selection of professional and personal projects.",
     "presentation": "Introduction",
     "tech": "Technology",
     "techno_utilise": "Tech stack",
     "voir_site": "Open website"
   },
   "esurvey": {
-    "presentation": "The website presented here is e-survey. It is a platform (available in multiple languages) for automated online survey deployment. With an elegant showcase site, an intuitive creation module, and automated response management, e-survey makes the process fast and accessible.<br /> The main goal of the platform is to simplify online survey creation through a streamlined interface, designed in close collaboration with industry professionals.",
-    "technique": "On the project from the initial sketches, I had the opportunity to have a great deal of freedom in making technological choices. My mission was to manage the front-end part of the platform, whether it was the questionnaire or response creation module.<br /> The choice of React was made quickly and unequivocally, as its component-based thinking and organization aligned perfectly with the project.<br /> Subsequently, other challenges arose, requiring us to implement more advanced state management, including Mobx.<br /> Towards the end of the project, I also worked on the back-end to optimize the performance of certain resource-intensive actions."
+    "presentation": "Market research platform to create custom surveys, send them to a respondent panel and track answers.",
+    "technique": "As the project's only front-end developer for about two years, I built the survey designer in React with 15 question types, designed the REST API exchanges, developed response tracking with automatic quota management and set up state management with MobX."
   },
   "differences": {
     "presentation": "The website presented here is 3Differences. It's a personal creation. Who has never played the game of 7 differences on a piece of paper? <br /> Very well, simple and effective, but what if we added a dimension? That's where the idea came to me to develop a 3D spot the difference game in the form of a website. <br /><br /> The game is simple, a 3D scene with an object with some missing elements, and in the top right corner, another scene with the reference object.",

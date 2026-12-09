@@ -89,7 +89,7 @@ export default function Portfolio({ lng }) {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/val%C3%A8re-douill%C3%A9-78b267a8/"
+            href="https://www.linkedin.com/in/valeredouille/"
             target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn"
           >
