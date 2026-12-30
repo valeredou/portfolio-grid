@@ -12,7 +12,7 @@ import {
 import Image from "next/image";
 import { isMobile } from "react-device-detect";
 import { UilEnvelope } from "@iconscout/react-unicons";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import linkedinAnimation from "/public/linkedin-json.json";
 import workingAnimation from "/public/dev-json.json";
 import githubAnimation from "/public/github-json.json";
@@ -38,6 +38,9 @@ import {
 } from "../fonts";
 import WordCloud from "@/components/WordCloud";
 import SvgDraw from "@/components/SvgDraw";
+
+// lottie-react touches `document` on load, which breaks server rendering on Node 21+.
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function Home({ params: { lng } }) {
   const { t } = useTranslation(lng);

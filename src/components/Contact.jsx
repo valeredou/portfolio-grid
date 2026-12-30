@@ -2,11 +2,14 @@ import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import InfiniteText from "./InfiniteText";
 import { useTranslation } from "@/app/i18n/client";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import { UilEnvelope } from "@iconscout/react-unicons";
 import linkedinAnimation from "/public/linkedin-json.json";
 import workingAnimation from "/public/working-json.json";
 import githubAnimation from "/public/github-json.json";
+
+// lottie-react touches `document` on load, which breaks server rendering on Node 21+.
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export const Contact = (props) => {
   const form = useRef();
