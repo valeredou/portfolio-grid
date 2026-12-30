@@ -155,24 +155,6 @@ export default function Home({ params: { lng } }) {
           <br />
           {t("about.text3")}
         </div>
-
-        <motion.a
-          initial={{ opacity: 0, bottom: "-400px" }}
-          whileInView={{ opacity: 1, bottom: "-250px" }}
-          whileHover={{ bottom: "-280px", rotate: 20 }}
-          href="/images/CV-VD.pdf"
-          target="__blank"
-          className="CV-container"
-        >
-          <Image
-            alt="CV"
-            title="CV"
-            className="CV"
-            width={300}
-            height={500}
-            src="/images/CV-VD.jpg"
-          />
-        </motion.a>
       </Card>
 
       <Card
