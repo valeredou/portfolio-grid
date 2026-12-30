@@ -46,5 +46,8 @@
     "@types/node": "^20.4.9",
     "@types/react": "^18.2.20",
     "typescript": "^5.1.6"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
